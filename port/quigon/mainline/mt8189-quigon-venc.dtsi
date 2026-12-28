@@ -51,12 +51,16 @@
 	};
 };
 
-/* VEN0 under MM_INFRA, with ChromeOS's two clocks; "venc-0" (the larb7 gate) is a subsys clock, as vdec-0 */
+/*
+ * VEN0 under MM_INFRA, with ChromeOS's two clocks; "venc-0" (the larb7 gate) is a subsys clock, as vdec-0.
+ * "venc-1" is for the bus protection, as vdec-1.
+ */
 &{/soc/syscon@1c001000/power-controller/power-domain@MT8189_POWER_DOMAIN_MM_INFRA} {
 	power-domain@MT8189_POWER_DOMAIN_VEN0 {
 		reg = <MT8189_POWER_DOMAIN_VEN0>;
-		clocks = <&topckgen CLK_TOP_VENC_SEL>, <&venc_gcon_clk CLK_VEN1_CKE0_LARB>;
-		clock-names = "venc", "venc-0";
+		clocks = <&topckgen CLK_TOP_VENC_SEL>, <&venc_gcon_clk CLK_VEN1_CKE0_LARB>,
+			 <&mminfra CLK_MMINFRA_SMI>;
+		clock-names = "venc", "venc-0", "venc-1";
 		mediatek,infracfg = <&infra_ao>;
 		#power-domain-cells = <0>;
 	};
