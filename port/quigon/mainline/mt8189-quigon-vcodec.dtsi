@@ -133,9 +133,13 @@
 		/*
 		 * "vdec-0" (the larb4 gate) is a subsys clock: on during the power-on sequence and for as long as the
 		 * domain is up, as in ChromeOS (possible now that the vdec gate provider is no longer inside VDE0).
+		 * "vdec-1": the bus protection is only acknowledged while the SMI common's clock runs, and in system
+		 * suspend the display has already stopped it. Without it the power-off times out half way and leaves
+		 * the decoder cut off from memory.
 		 */
-		clocks = <&topckgen CLK_TOP_VDEC_SEL>, <&vdec_core_clk CLK_VDEC_CORE_LARB_CKEN>;
-		clock-names = "vdec", "vdec-0";
+		clocks = <&topckgen CLK_TOP_VDEC_SEL>, <&vdec_core_clk CLK_VDEC_CORE_LARB_CKEN>,
+			 <&mminfra CLK_MMINFRA_SMI>;
+		clock-names = "vdec", "vdec-0", "vdec-1";
 		mediatek,infracfg = <&infra_ao>;
 		#power-domain-cells = <0>;
 	};
